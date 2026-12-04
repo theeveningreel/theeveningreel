@@ -38,6 +38,21 @@ jobs:
           for i in items:
               assert i.find('enclosure').get('url').startswith('https://theeveningreel.com/'), 'bad image url'
           print('Pinterest feed entries:', len(items))
+
+          import glob, re, os
+          home = open('_site/index.html').read()
+          assert 'id="now-h">The Hitch-Hiker' in home, 'Now Showing is not The Hitch-Hiker'
+          bad = [f for f in glob.glob('_site/**/*.html', recursive=True) if 'Placeholder art' in open(f).read()]
+          assert not bad, 'placeholder artwork on: %s' % bad
+          for f in sorted(glob.glob('_site/movies/*/index.html')):
+              slug = f.split('/')[-2]; h = open(f).read()
+              assert re.search(r'data-src="youtube" data-id="[\w-]{11}"', h), 'no YouTube id: ' + slug
+              assert 'data-qr="https://theeveningreel.com/movies/%s/"' % slug in h, 'bad QR: ' + slug
+              assert 'src="/assets/images/movies/%s/thumbnail.jpg"' % slug in h, 'no thumbnail: ' + slug
+              assert 'Dailymotion <em>Coming soon</em>' in h, 'Dailymotion state: ' + slug
+              assert os.path.exists('_site/assets/images/movies/%s/thumbnail.jpg' % slug)
+          assert 'tally.so/embed/KplNMD' in open('_site/contact/index.html').read(), 'contact form missing'
+          print('Artwork, players, QR codes and contact form verified on every page')
           PY
           if grep -rl "$(printf '\xe2\x80\x94')" _site --include=*.html --include=*.xml; then echo "Em dash found"; exit 1; fi
           echo "All checks passed"
