@@ -5,25 +5,45 @@ permalink: /film-history/
 nav: film-history
 description: Stories from classic Hollywood and early cinema, from the directors and stars to the history behind the films.
 ---
+{%- comment -%}
+  Articles live in _film_history. The newest is the lead story;
+  the rest follow as a grid. Categories come from _data/film_history.yml.
+{%- endcomment -%}
 {%- assign posts = site.film_history | sort: "date" | reverse -%}
-<section class="band lib-head">
+<section class="band mag-mast">
   <div class="wrap">
+    <p class="mag-mast-rule" aria-hidden="true"></p>
     <h1>Film History</h1>
     <p class="lede">Classic Hollywood, the people who made it and the stories behind the films.</p>
+    <p class="mag-mast-rule" aria-hidden="true"></p>
   </div>
 </section>
 <section class="band lib-body">
   <div class="wrap">
     {%- if posts.size > 0 %}
+      {%- assign lead = posts | first %}
+    <a class="mag-lead" href="{{ lead.url | relative_url }}">
+      {%- if lead.hero_image and lead.hero_image != "" %}<img src="{{ lead.hero_image | relative_url }}" alt="{{ lead.hero_alt | default: lead.title | escape }}">{% endif %}
+      <div class="mag-lead-text">
+        {%- if lead.category %}<p class="mag-kicker">{{ lead.category }}</p>{% endif %}
+        <h2>{{ lead.title }}</h2>
+        {%- if lead.description %}<p class="mag-dek">{{ lead.description }}</p>{% endif %}
+        <span class="see-all">Read the story</span>
+      </div>
+    </a>
+      {%- if posts.size > 1 %}
     <div class="articles">
-      {%- for p in posts %}
+      {%- for p in posts offset: 1 %}
       <a class="article-card" href="{{ p.url | relative_url }}">
-        <h2>{{ p.title }}</h2>
+        {%- if p.hero_image and p.hero_image != "" %}<img src="{{ p.hero_image | relative_url }}" alt="" loading="lazy">{% endif %}
+        {%- if p.category %}<p class="mag-kicker">{{ p.category }}</p>{% endif %}
+        <h3>{{ p.title }}</h3>
         {%- if p.description %}<p>{{ p.description }}</p>{% endif %}
         <span class="see-all">Read the story</span>
       </a>
       {%- endfor %}
     </div>
+      {%- endif %}
     {%- else %}
     <div class="empty-room">
       <p class="marquee"><span>Opening Soon</span></p>

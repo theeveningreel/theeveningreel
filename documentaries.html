@@ -1,0 +1,35 @@
+---
+layout: default
+title: Documentaries
+permalink: /documentaries/
+nav: documentaries
+description: Documentaries about film history and the real stories of the past, on The Evening Reel.
+---
+{%- comment -%}
+  A documentary is a regular file in _movies with "Documentaries" in its genres.
+  It then appears here, in the Movie Library, search, the homepage genre row
+  and the Pinterest feed automatically.
+{%- endcomment -%}
+{%- assign docs = "" | split: "" -%}
+{%- assign pool = site.movies | sort: "date" | reverse -%}
+{%- for m in pool -%}{%- if m.genres contains "Documentaries" -%}{%- assign docs = docs | push: m -%}{%- endif -%}{%- endfor -%}
+<section class="band lib-head">
+  <div class="wrap">
+    <h1>Documentaries</h1>
+    <p class="lede">Real history on film, from the people and places of the past to the making of the movies themselves.</p>
+  </div>
+</section>
+<section class="band lib-body">
+  <div class="wrap">
+    {%- if docs.size > 0 %}
+    <div class="grid">
+      {%- for m in docs %}{% include movie-card.html movie=m %}{% endfor %}
+    </div>
+    {%- else %}
+    <div class="empty-room">
+      <p class="marquee"><span>Opening Soon</span></p>
+      <p>Our documentary collection is being prepared. In the meantime, the <a href="{{ '/library/' | relative_url }}">Movie Library</a> is open.</p>
+    </div>
+    {%- endif %}
+  </div>
+</section>
