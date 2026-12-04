@@ -260,6 +260,21 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .site-footer .qr-card { margin: 0; }
 .ft-rights { max-width: var(--max); margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(201,164,90,.2); font-size: 14.5px; color: #978c76; }
 .ft-rights p { max-width: 110ch; }
+
+/* Phone-only and desktop-only pieces */
+.mobile-only { display: none; }
+.tv-phone .btn { width: 100%; justify-content: center; }
+.cast-steps { margin: 18px 0 0; padding-left: 1.3em; font-size: 16.5px; color: var(--ivory-dim); }
+.cast-steps li { margin-bottom: 8px; padding-left: 4px; }
+.cast-steps li::marker { color: var(--gold); font-family: var(--serif-l); }
+.share-card .btn { width: 100%; justify-content: center; }
+.share-msg { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; color: var(--gold-hi); text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .desktop-only { display: none !important; }
+  .mobile-only { display: block; }
+  .ft-rights { font-size: 12.5px; line-height: 1.5; color: #8a806c; margin-top: 24px; padding-top: 16px; }
+  .ft-rights p { margin-bottom: .7em; }
+}
 @media (max-width: 860px) { .ft-inner { grid-template-columns: 1fr; } }
 
 /* Film History: an online magazine */

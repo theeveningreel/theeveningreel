@@ -53,10 +53,23 @@ layout: default
     <div class="tv-intro">
       <h2 id="tv-h">Prefer to Watch on Your TV?</h2>
       <p>Every film here is also on our YouTube channel, so the YouTube app on your TV is usually the simplest way to watch. Methods vary by device, so pick the one that matches yours.</p>
-      <figure class="qr-card">
+      <figure class="qr-card desktop-only">
         <div class="qr" data-qr="{{ page_url }}" aria-hidden="true"></div>
         <figcaption><strong>Scan to open this film on your phone</strong>, then cast it to your TV with one of the methods here.</figcaption>
       </figure>
+      {%- if m.youtube_id != "" %}
+      <div class="tv-phone mobile-only">
+        <a class="btn btn-gold" href="https://www.youtube.com/watch?v={{ m.youtube_id }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9.2v5.6l4.8-2.8Z" fill="#c9a45a"/></svg>
+          Open in YouTube App
+        </a>
+        <ol class="cast-steps">
+          <li>Tap the button above to open this film in the YouTube app.</li>
+          <li>Make sure your phone and TV are on the same Wi-Fi network.</li>
+          <li>Tap the Cast icon at the top of the video and choose your TV. On iPhone, the same menu also lists AirPlay devices.</li>
+        </ol>
+      </div>
+      {%- endif %}
     </div>
     <div class="tv-methods">
       <details open>

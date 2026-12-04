@@ -67,6 +67,26 @@
     });
   }
 
+  /* ---- Share button (phones): native share sheet, or copy the link ---- */
+  function setupShare() {
+    var btn = document.querySelector("[data-share]");
+    if (!btn) return;
+    var msg = document.querySelector("[data-share-msg]");
+    var url = btn.getAttribute("data-url");
+    function say(t) { if (msg) msg.textContent = t; }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say("Link copied: " + url); }, function () { say(url); });
+      } else { say(url); }
+    }
+    btn.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: btn.getAttribute("data-title"), text: btn.getAttribute("data-text"), url: url })
+          .catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+      } else { copy(); }
+    });
+  }
+
   /* ---- Library search and genre filter ---- */
   function setupLibrary() {
     var grid = document.querySelector("[data-lib-grid]");
@@ -122,6 +142,6 @@
     });
   }
 
-  function init() { drawQRs(); setupPlayer(); setupTV(); setupLibrary(); setupHeaderSearch(); }
+  function init() { drawQRs(); setupPlayer(); setupTV(); setupShare(); setupLibrary(); setupHeaderSearch(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
