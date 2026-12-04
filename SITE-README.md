@@ -15,3 +15,20 @@ Classic Films. Deeper Stories. Source for theeveningreel.com.
 ## Temporary GitHub Pages address
 
 To preview at `theeveningreel.github.io/theeveningreel/` before the domain is connected, set `baseurl: "/theeveningreel"` in `_config.yml`. Set it back to `""` when the custom domain is connected. Canonical links, QR codes and the Pinterest feed always use theeveningreel.com.
+
+## Site structure
+
+| Section | Page | Content lives in | How to add |
+|---|---|---|---|
+| Movie Library | `/library/` | `_movies/` | One file per film. See `ADDING-A-MOVIE.md`. |
+| Documentaries | `/documentaries/` | `_movies/` | A normal movie file with `"Documentaries"` in `genres`. |
+| Vintage TV | `/vintage-tv/` | `_vintage_tv/` | Same template as a movie. |
+| Film History | `/film-history/` | `_film_history/` | Copy `_templates/article-template.md`. Link films with `related_movies`. |
+| Contact Us | `/contact/` | `contact.html` | Tally form KplNMD. |
+
+Sections with no content show an Opening Soon marquee until the first item is added.
+
+## Do not change
+
+- Movie file names once live. They form the page address and the Pinterest feed's unique ID, so renaming creates duplicate pins.
+- `url` in `_config.yml` and the feed address `/pinterest-feed.xml`, which Pinterest is connected to.
