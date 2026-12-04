@@ -270,6 +270,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .share-card .btn { width: 100%; justify-content: center; }
 .share-msg { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; color: var(--gold-hi); text-align: center; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
+  .brand { flex: 1 1 100%; display: flex; justify-content: center; }
+  .brand img { width: min(240px, 70vw); height: auto; }
   .desktop-only { display: none !important; }
   .mobile-only { display: block; }
   .ft-rights { font-size: 12.5px; line-height: 1.5; color: #8a806c; margin-top: 24px; padding-top: 16px; }
