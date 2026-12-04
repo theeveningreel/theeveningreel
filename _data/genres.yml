@@ -1,0 +1,44 @@
+# Genre sections, in the order they appear on the homepage.
+# A genre only shows once at least one published title lists it.
+# To add a genre: add a block here, then list its exact name
+# under "genres" in any movie file.
+
+- name: Film Noir
+  slug: film-noir
+  blurb: Shadowed streets, hard choices and long roads at night.
+
+- name: Classic Horror
+  slug: classic-horror
+  blurb: Fog, castles, mad science and the monsters that started it all.
+
+- name: Silent Films
+  slug: silent-films
+  blurb: Stories told in pictures, from the first decades of cinema.
+
+- name: Christmas Classics
+  slug: christmas-classics
+  blurb: Holiday stories from the early screen.
+
+- name: Science Fiction
+  slug: science-fiction
+  blurb: Strange visitors and the atomic-age imagination.
+
+- name: Classic Comedy
+  slug: classic-comedy
+  blurb: Screwball romance, sharp dialogue and well-timed trouble.
+
+- name: Drama
+  slug: drama
+  blurb: Love, family and the choices that shape a life.
+
+- name: Westerns
+  slug: westerns
+  blurb: Open country, gunfighters and second chances.
+
+- name: Documentaries
+  slug: documentaries
+  blurb: Real history on film.
+
+- name: Vintage Commercials
+  slug: vintage-commercials
+  blurb: Advertising from the age of the picture tube.

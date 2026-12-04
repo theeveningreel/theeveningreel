@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="hd-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+      <img src="{{ '/assets/images/brand/wordmark.png' | relative_url }}" alt="{{ site.title }} - {{ site.tagline }}" width="1000" height="260">
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      {%- assign sec = page.section | default: page.nav -%}
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/library/' | relative_url }}"{% if sec == 'movies' or sec == 'library' %} aria-current="page"{% endif %}>Movie Library</a>
+      <a href="{{ '/vintage-tv/' | relative_url }}"{% if sec == 'vintage-tv' %} aria-current="page"{% endif %}>Vintage TV</a>
+      <a href="{{ '/film-history/' | relative_url }}"{% if sec == 'film-history' or page.layout == 'article' %} aria-current="page"{% endif %}>Film History</a>
+    </nav>
+    <form class="hd-search" action="{{ '/library/' | relative_url }}" method="get" role="search" data-site-search>
+      <label class="sr" for="hd-q">Search movies</label>
+      <input id="hd-q" name="q" type="search" placeholder="Search title, star, director, year" autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+</header>

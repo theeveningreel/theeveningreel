@@ -1,0 +1,149 @@
+---
+layout: default
+---
+{%- assign m = page -%}
+{%- capture page_url -%}{{ site.url }}{{ m.url }}{%- endcapture -%}
+
+{%- assign feat = m.featured_image | default: m.thumbnail -%}
+<section class="film-top" aria-labelledby="film-h">
+  <div class="film-head">
+    <p class="eyebrow">{% if m.section == "vintage-tv" %}Vintage TV{% else %}Full Movie{% endif %}</p>
+    <h1 id="film-h">{{ m.title }} <span class="yr">({{ m.year }})</span></h1>
+    <p class="lede">{{ m.tagline }}</p>
+    <ul class="facts-row">
+      {%- if m.runtime %}<li><span>Runtime</span>{{ m.runtime }}</li>{% endif %}
+      {%- if m.director %}<li><span>Director</span>{{ m.director }}</li>{% endif %}
+      <li><span>Genre</span>{% for g in m.genres %}<a href="{{ '/library/' | relative_url }}#{{ g | slugify }}">{{ g }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
+      {%- if m.stars %}<li class="stars-li"><span>Starring</span>{{ m.stars | join: ", " }}</li>{% endif %}
+    </ul>
+  </div>
+
+  <div class="theater" id="watch">
+    <h2 class="watch-label">Watch Full Movie</h2>
+    <div class="screen" data-screen data-title="{{ m.title | escape }}">
+      <button class="screen-start" type="button" data-start>
+        {% include art.html src=feat kind="wide" item=m alt=m.image_alt eager=true %}
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="rgba(10,9,7,.72)" stroke="currentColor" stroke-width="2"/><path d="M26 20 46 32 26 44Z" fill="currentColor"/></svg></span>
+        <span class="screen-label">Play <span data-src-name>on YouTube</span></span>
+      </button>
+    </div>
+
+    <div class="view-btns" role="group" aria-label="Viewing options">
+      {%- if m.youtube_id != "" %}
+      <button class="vbtn" type="button" aria-pressed="true" data-src="youtube" data-id="{{ m.youtube_id }}">YouTube</button>
+      {%- endif %}
+      {%- if m.dailymotion_id and m.dailymotion_id != "" %}
+      <button class="vbtn" type="button" aria-pressed="false" data-src="dailymotion" data-id="{{ m.dailymotion_id }}">Dailymotion</button>
+      {%- else %}
+      <span class="vbtn vbtn-soon" aria-disabled="true">Dailymotion <em>Coming soon</em></span>
+      {%- endif %}
+      <button class="vbtn vbtn-tv" type="button" aria-expanded="false" aria-controls="tv-panel" data-tv-toggle>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Watch on TV
+      </button>
+    </div>
+
+    <p class="watch-note">Use the full-screen button in the player's lower right corner for the best view.{% if m.presentation_note != "" %} {{ m.presentation_note }}{% endif %}
+      {%- if m.youtube_id != "" %} <a href="https://www.youtube.com/watch?v={{ m.youtube_id }}" target="_blank" rel="noopener">Open on YouTube</a>{% endif %}
+      {%- if m.dailymotion_id and m.dailymotion_id != "" %} <a href="https://www.dailymotion.com/video/{{ m.dailymotion_id }}" target="_blank" rel="noopener">Open on Dailymotion</a>{% endif %}
+    </p>
+
+    <div class="tv-panel" id="tv-panel" role="region" aria-labelledby="tv-h" hidden>
+      <div class="wrap tv-grid">
+    <div class="tv-intro">
+      <h2 id="tv-h">Prefer to Watch on Your TV?</h2>
+      <p>Every film here is also on our YouTube channel, so the YouTube app on your TV is usually the simplest way to watch. Methods vary by device, so pick the one that matches yours.</p>
+      <figure class="qr-card">
+        <div class="qr" data-qr="{{ page_url }}" aria-hidden="true"></div>
+        <figcaption><strong>Scan to open this film on your phone</strong>, then cast it to your TV with one of the methods here.</figcaption>
+      </figure>
+    </div>
+    <div class="tv-methods">
+      <details open>
+        <summary>YouTube app on Roku, Fire TV or a smart TV</summary>
+        <p>Open the YouTube app on your TV, search for <strong>{{ site.youtube_search_name }}</strong> and choose <em>{{ m.title }}</em> from the channel. The YouTube app is available on Roku players and Roku TVs, Amazon Fire TV devices, and many smart TVs, including most Samsung, LG and Google TV models. If you do not see it, check your TV's app store.</p>
+      </details>
+      <details>
+        <summary>Roku</summary>
+        <p>Add the YouTube channel from the Roku Channel Store if it is not already on your home screen. You can also send the film from your phone: open it in the YouTube app, tap the Cast icon and choose your Roku. Your phone and Roku need to be on the same Wi-Fi network.</p>
+      </details>
+      <details>
+        <summary>Amazon Fire TV</summary>
+        <p>Install YouTube from the Amazon Appstore, then search for <strong>{{ site.youtube_search_name }}</strong>. You can also open the film in the YouTube app on your phone, tap the Cast icon and choose your Fire TV when both are on the same Wi-Fi.</p>
+      </details>
+      <details>
+        <summary>Chromecast and Google TV</summary>
+        <p>On an Android phone, tablet or the Chrome browser on a computer, start the film in the player above and tap the Cast icon if it appears. If it does not, open the film in the YouTube app and cast from there. On a computer, Chrome's menu also offers <em>Cast</em>, which can send the whole tab to your TV, including the Dailymotion player.</p>
+      </details>
+      <details>
+        <summary>Apple AirPlay</summary>
+        <p>With an Apple TV or an AirPlay-compatible smart TV, start the film on your iPhone, iPad or Mac and tap the AirPlay icon in the player. If the icon is not shown, open Control Center and choose Screen Mirroring.</p>
+      </details>
+      <details>
+        <summary>Other smart TVs and a simple cable</summary>
+        <p>Many smart TVs can pair with the YouTube app on your phone: in the TV's YouTube app, go to Settings and choose <em>Link with TV code</em>. On any TV with an HDMI input, you can also connect a laptop with an HDMI cable and play the film full screen.</p>
+      </details>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="about band" aria-labelledby="about-h">
+  {%- assign pinfile = nil -%}
+  {%- if m.pin_image and m.pin_image != "" %}{% assign pinfile = site.static_files | where: "path", m.pin_image | first %}{% endif %}
+  <div class="wrap about-grid{% unless pinfile %} no-pin{% endunless %}">
+    <div class="about-text">
+      <h2 id="about-h">About the Film</h2>
+      <h3>The story</h3>
+      <p>{{ m.synopsis }}</p>
+      <h3>Behind the film</h3>
+      {{ content }}
+      <dl class="credits">
+        <div><dt>Year</dt><dd>{{ m.year }}</dd></div>
+        {%- if m.runtime %}<div><dt>Runtime</dt><dd>{{ m.runtime }}</dd></div>{% endif %}
+        {%- if m.director %}<div><dt>Director</dt><dd>{{ m.director }}</dd></div>{% endif %}
+        {%- if m.stars %}<div><dt>Stars</dt><dd>{{ m.stars | join: ", " }}</dd></div>{% endif %}
+        <div><dt>Genre</dt><dd>{{ m.genres | join: ", " }}</dd></div>
+      </dl>
+      {%- if m.public_domain_notes != "" or m.source_url != "" %}
+      <h3>Source and public domain</h3>
+      {%- if m.public_domain_notes != "" %}<p>{{ m.public_domain_notes }}</p>{% endif %}
+      {%- if m.source_url != "" %}<p><a href="{{ m.source_url }}" target="_blank" rel="noopener">View the original film source</a></p>{% endif %}
+      {%- endif %}
+    </div>
+    {%- if pinfile %}
+    <figure class="pin-art">
+      <img class="art art-tall" src="{{ m.pin_image | relative_url }}" alt="{{ m.image_alt | escape }}" loading="lazy">
+      <figcaption>Save this film for later on Pinterest.</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+
+{%- comment -%} Related titles: those sharing a genre, then the newest others. {%- endcomment -%}
+{%- assign pool = site.movies | concat: site.vintage_tv | sort: "date" | reverse -%}
+{%- assign related = "" | split: "" -%}
+{%- for x in pool -%}
+  {%- if x.url != m.url -%}
+    {%- for g in x.genres -%}
+      {%- if m.genres contains g -%}{%- assign related = related | push: x -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if related.size < 4 -%}
+  {%- for x in pool -%}
+    {%- if related.size >= 6 -%}{%- break -%}{%- endif -%}
+    {%- unless x.url == m.url or related contains x -%}{%- assign related = related | push: x -%}{%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if related.size > 0 %}
+<section class="band" aria-labelledby="rel-h">
+  <div class="wrap">
+    <h2 id="rel-h" class="row-h">More from the Collection</h2>
+    <div class="row">
+      {%- for r in related limit: 6 %}{% include movie-card.html movie=r %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

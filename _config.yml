@@ -1,0 +1,76 @@
+# ------------------------------------------------------------
+# The Evening Reel - site settings
+# ------------------------------------------------------------
+title: "The Evening Reel"
+tagline: "Classic Films. Deeper Stories."
+description: >-
+  Classic films, presented with care. Watch full-length public-domain
+  movies from the golden age of cinema, with the stories behind them.
+
+# Final domain. Canonical links, QR codes, the sitemap and the
+# Pinterest feed always point here.
+url: "https://theeveningreel.com"
+
+# Leave blank for the custom domain.
+# For the temporary GitHub Pages project address
+# (theeveningreel.github.io/theeveningreel) set this to "/theeveningreel".
+baseurl: ""
+
+lang: en-US
+
+# Links shown in the footer. Leave a link blank to hide it.
+youtube_url: "https://www.youtube.com/@theeveningreel"
+youtube_search_name: "The Evening Reel"
+dailymotion_url: "https://www.dailymotion.com/user/the.evening.reel"
+pinterest_url: "https://www.pinterest.com/thebeautifulnerd/"
+
+
+# Homepage Now Showing feature: the file name of any movie in _movies,
+# without ".md". Change this one line to feature a different film.
+now_showing: "the-hitch-hiker-1953"
+
+# How many titles the homepage Recently Added row shows.
+recently_added_count: 8
+
+collections:
+  movies:
+    output: true
+    permalink: /movies/:name/
+  vintage_tv:
+    output: true
+    permalink: /vintage-tv/:name/
+  film_history:
+    output: true
+    permalink: /film-history/:name/
+
+defaults:
+  - scope: { path: "", type: movies }
+    values: { layout: movie, section: movies }
+  - scope: { path: "", type: vintage_tv }
+    values: { layout: movie, section: vintage-tv }
+  - scope: { path: "", type: film_history }
+    values: { layout: article }
+  - scope: { path: "" }
+    values: { layout: default }
+
+plugins:
+  - jekyll-feed
+
+# jekyll-feed makes a standard Atom feed of the movies at /feed/movies.xml.
+# Pinterest uses the separate RSS 2.0 feed at /pinterest-feed.xml.
+feed:
+  collections:
+    movies:
+      path: "/feed/movies.xml"
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - SITE-README.md
+  - ADDING-A-MOVIE.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates
+  - vendor
+  - node_modules

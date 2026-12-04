@@ -1,0 +1,34 @@
+---
+layout: default
+title: Film History
+permalink: /film-history/
+nav: film-history
+description: Stories from classic Hollywood and early cinema, from the directors and stars to the history behind the films.
+---
+{%- assign posts = site.film_history | sort: "date" | reverse -%}
+<section class="band lib-head">
+  <div class="wrap">
+    <h1>Film History</h1>
+    <p class="lede">Classic Hollywood, the people who made it and the stories behind the films.</p>
+  </div>
+</section>
+<section class="band lib-body">
+  <div class="wrap">
+    {%- if posts.size > 0 %}
+    <div class="articles">
+      {%- for p in posts %}
+      <a class="article-card" href="{{ p.url | relative_url }}">
+        <h2>{{ p.title }}</h2>
+        {%- if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <span class="see-all">Read the story</span>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="empty-room">
+      <p class="marquee"><span>Opening Soon</span></p>
+      <p>The first stories are being written. Until then, each film's page includes the history behind it. Start with the <a href="{{ '/library/' | relative_url }}">Movie Library</a>.</p>
+    </div>
+    {%- endif %}
+  </div>
+</section>

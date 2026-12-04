@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <img src="{{ '/assets/images/brand/logo-round.jpg' | relative_url }}" alt="{{ site.title }} logo" width="120" height="120" loading="lazy">
+      <div>
+        <p class="ft-name">{{ site.title }}</p>
+        <p class="ft-tag">{{ site.tagline }}</p>
+      </div>
+    </div>
+
+    <nav class="ft-links" aria-label="Follow">
+      <h2>Watch and follow</h2>
+      {%- if site.youtube_url != "" %}<a href="{{ site.youtube_url }}" rel="noopener" target="_blank">YouTube channel</a>{% endif %}
+      {%- if site.dailymotion_url != "" %}<a href="{{ site.dailymotion_url }}" rel="noopener" target="_blank">Dailymotion</a>{% endif %}
+      {%- if site.pinterest_url != "" %}<a href="{{ site.pinterest_url }}" rel="noopener" target="_blank">Pinterest</a>{% endif %}
+      <a href="{{ '/library/' | relative_url }}">Movie Library</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact Us</a>
+    </nav>
+
+    <figure class="qr-card qr-small">
+      <div class="qr" data-qr="{{ site.url }}/" aria-hidden="true"></div>
+      <figcaption>Scan to visit<br><strong>theeveningreel.com</strong></figcaption>
+    </figure>
+  </div>
+
+  <div class="ft-rights">
+    <p>The Evening Reel is dedicated to celebrating classic cinema and preserving film history. For rights-related inquiries, please <a href="{{ '/contact/' | relative_url }}">contact us</a>.</p>
+    <p>Original site content and branding &copy; 2026 The Evening Reel.</p>
+  </div>
+</footer>

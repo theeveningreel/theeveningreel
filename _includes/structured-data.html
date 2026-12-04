@@ -1,0 +1,28 @@
+{%- comment -%} Movie + VideoObject data built only from fields in the movie file. {%- endcomment -%}
+{%- assign m = include.item -%}
+{%- assign mins = m.video_seconds | divided_by: 60 -%}
+{%- assign secs = m.video_seconds | modulo: 60 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Movie",
+  "name": {{ m.title | jsonify }},
+  "url": {{ site.url | append: m.url | jsonify }},
+  "dateCreated": "{{ m.year }}",
+  "description": {{ m.synopsis | strip | jsonify }},
+  "genre": {{ m.genres | jsonify }},
+  "image": "{{ site.url }}{{ m.thumbnail }}",
+  "director": { "@type": "Person", "name": {{ m.director | jsonify }} },
+  "actor": [{% for s in m.stars %}{ "@type": "Person", "name": {{ s | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "video": {
+    "@type": "VideoObject",
+    "name": {{ m.title | append: " (" | append: m.year | append: ")" | jsonify }},
+    "description": {{ m.tagline | strip | jsonify }},
+    "thumbnailUrl": "{{ site.url }}{{ m.thumbnail }}",
+    "uploadDate": "{{ m.youtube_upload_date | date: '%Y-%m-%d' }}",
+    "duration": "PT{{ mins }}M{{ secs }}S",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}",
+    "contentUrl": "https://www.youtube.com/watch?v={{ m.youtube_id }}"
+  }
+}
+</script>

@@ -1,0 +1,37 @@
+---
+layout: default
+title: Movie Library
+permalink: /library/
+nav: library
+description: Browse and search every full-length classic film on The Evening Reel by title, genre, year, star or director.
+---
+{%- assign movies = site.movies | sort: "title" -%}
+<section class="band lib-head">
+  <div class="wrap">
+    <h1>Movie Library</h1>
+    <p class="lede">Every full-length film in the collection. Search by title, genre, year, star or director.</p>
+    <div class="lib-tools">
+      <label class="sr" for="lib-q">Search the library</label>
+      <input id="lib-q" type="search" placeholder="Try Lugosi, 1947, noir or Cary Grant" autocomplete="off" data-lib-search>
+      <div class="chips" role="group" aria-label="Filter by genre">
+        <button class="chip" type="button" data-genre="" aria-pressed="true">All</button>
+        {%- for g in site.data.genres %}
+          {%- assign n = 0 -%}
+          {%- for m in movies %}{% if m.genres contains g.name %}{% assign n = n | plus: 1 %}{% endif %}{% endfor -%}
+          {%- if n > 0 %}
+        <button class="chip" type="button" data-genre="{{ g.slug }}" aria-pressed="false">{{ g.name }} <span>{{ n }}</span></button>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+      <p class="lib-count" aria-live="polite" data-lib-count>{{ movies.size }} films</p>
+    </div>
+  </div>
+</section>
+<section class="band lib-body">
+  <div class="wrap">
+    <div class="grid" data-lib-grid>
+      {%- for m in movies %}{% include movie-card.html movie=m %}{% endfor %}
+    </div>
+    <p class="empty" data-lib-empty hidden>No films match that search yet. Try a different title, star or year.</p>
+  </div>
+</section>

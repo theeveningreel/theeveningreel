@@ -1,0 +1,64 @@
+---
+layout: default
+nav: home
+---
+{%- assign all = site.movies | concat: site.vintage_tv | sort: "date" | reverse -%}
+{%- capture feat_url -%}/movies/{{ site.now_showing }}/{%- endcapture -%}
+{%- assign f = site.movies | where: "url", feat_url | first -%}
+{%- unless f -%}{%- assign f = all | first -%}{%- endunless -%}
+
+{%- if f %}
+{%- assign ffeat = f.featured_image | default: f.thumbnail -%}
+<section class="now" aria-labelledby="now-h">
+  <a class="now-art" href="{{ f.url | relative_url }}#watch" aria-label="Watch {{ f.title | escape }}">{% include art.html src=ffeat kind="feature" item=f alt=f.image_alt eager=true %}</a>
+  <div class="now-text">
+    <p class="marquee"><span>Now Showing</span></p>
+    <h1 id="now-h">{{ f.title }} <span class="yr">({{ f.year }})</span></h1>
+    <p class="now-meta">{{ f.genres | join: " &middot; " }}{% if f.runtime %} &middot; {{ f.runtime }}{% endif %}{% if f.director %} &middot; Directed by {{ f.director }}{% endif %}</p>
+    <p class="lede">{{ f.tagline }}</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="{{ f.url | relative_url }}#watch">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/></svg>
+        Watch Full Movie
+      </a>
+      <a class="btn btn-line" href="{{ '/library/' | relative_url }}">Browse the Library</a>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="band" aria-labelledby="recent-h">
+  <div class="wrap">
+    <div class="row-head">
+      <h2 id="recent-h" class="row-h">Recently Added</h2>
+      <a class="see-all" href="{{ '/library/' | relative_url }}">See the full library</a>
+    </div>
+    <div class="row">
+      {%- for m in all limit: site.recently_added_count %}{% include movie-card.html movie=m %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band explore" aria-labelledby="explore-h">
+  <div class="wrap">
+    <h2 id="explore-h" class="section-h">Explore the Collection</h2>
+    {%- for g in site.data.genres %}
+      {%- assign in_genre = "" | split: "" -%}
+      {%- for m in all -%}{%- if m.genres contains g.name -%}{%- assign in_genre = in_genre | push: m -%}{%- endif -%}{%- endfor -%}
+      {%- if in_genre.size > 0 %}
+    <div class="genre" id="{{ g.slug }}">
+      <div class="row-head">
+        <div>
+          <h3 class="row-h">{{ g.name }}</h3>
+          <p class="row-sub">{{ g.blurb }}</p>
+        </div>
+        <a class="see-all" href="{{ '/library/' | relative_url }}#{{ g.slug }}">See all {{ in_genre.size }}</a>
+      </div>
+      <div class="row">
+        {%- for m in in_genre %}{% include movie-card.html movie=m %}{% endfor %}
+      </div>
+    </div>
+      {%- endif %}
+    {%- endfor %}
+  </div>
+</section>

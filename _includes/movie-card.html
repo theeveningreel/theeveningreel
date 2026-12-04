@@ -1,0 +1,10 @@
+{%- assign m = include.movie -%}
+{%- capture gslugs -%}{% for g in m.genres %}{{ g | slugify }} {% endfor %}{%- endcapture -%}
+{%- capture search -%}{{ m.title }} {{ m.year }} {{ m.genres | join: " " }} {{ m.stars | join: " " }} {{ m.director }}{%- endcapture -%}
+<a class="card" href="{{ m.url | relative_url }}" data-genres="{{ gslugs | strip }}" data-search="{{ search | downcase | escape }}">
+  <div class="card-art">{% include art.html src=m.thumbnail kind="wide" item=m alt=m.image_alt %}</div>
+  <div class="card-body">
+    <h3 class="card-title">{{ m.title }}</h3>
+    <p class="card-meta"><span>{{ m.year }}</span> <span aria-hidden="true">&middot;</span> <span>{{ m.genres | join: ", " }}</span></p>
+  </div>
+</a>

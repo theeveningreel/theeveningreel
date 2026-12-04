@@ -1,0 +1,18 @@
+{%- comment -%}
+  Shows a piece of artwork if the file exists in the site,
+  otherwise a clearly marked temporary placeholder.
+  Use: include art.html src=path kind="wide|feature|tall" item=movie alt="..." eager=true
+{%- endcomment -%}
+{%- assign _file = nil -%}
+{%- if include.src and include.src != "" -%}
+  {%- assign _file = site.static_files | where: "path", include.src | first -%}
+{%- endif -%}
+{%- if _file -%}
+<img class="art art-{{ include.kind }}" src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+{%- else -%}
+<div class="art art-{{ include.kind }} ph" role="img" aria-label="{{ include.alt | escape }}, placeholder until artwork is added">
+  <span class="ph-tag">Placeholder art</span>
+  <span class="ph-title">{{ include.item.title }}</span>
+  {%- if include.item.year %}<span class="ph-year">{{ include.item.year }}</span>{% endif %}
+</div>
+{%- endif -%}

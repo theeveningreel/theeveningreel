@@ -1,0 +1,28 @@
+---
+layout: default
+title: Vintage TV
+permalink: /vintage-tv/
+nav: vintage-tv
+description: Vintage television and classic commercials from the age of the picture tube, on The Evening Reel.
+---
+{%- assign items = site.vintage_tv | sort: "date" | reverse -%}
+<section class="band lib-head">
+  <div class="wrap">
+    <h1>Vintage TV</h1>
+    <p class="lede">Classic television and the commercials that ran between the shows.</p>
+  </div>
+</section>
+<section class="band lib-body">
+  <div class="wrap">
+    {%- if items.size > 0 %}
+    <div class="grid">
+      {%- for m in items %}{% include movie-card.html movie=m %}{% endfor %}
+    </div>
+    {%- else %}
+    <div class="empty-room">
+      <p class="marquee"><span>Opening Soon</span></p>
+      <p>This room of the theater is being prepared. In the meantime, the <a href="{{ '/library/' | relative_url }}">Movie Library</a> is open.</p>
+    </div>
+    {%- endif %}
+  </div>
+</section>

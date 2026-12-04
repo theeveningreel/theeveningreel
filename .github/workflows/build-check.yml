@@ -1,0 +1,43 @@
+# Builds the site with the same Jekyll builder GitHub Pages uses, on every push to dev.
+# It only checks the build. It does not publish anything.
+name: Jekyll build check
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check pages, feed and sitemap
+        run: |
+          set -e
+          count=$(ls -d _site/movies/*/ | wc -l)
+          echo "Movie pages built: $count"
+          test "$count" -ge 17
+          for p in index.html library/index.html vintage-tv/index.html film-history/index.html contact/index.html 404.html robots.txt; do
+            test -f "_site/$p" || { echo "Missing $p"; exit 1; }
+          done
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse('_site/sitemap.xml')
+          root = ET.parse('_site/pinterest-feed.xml').getroot()
+          items = root.findall('./channel/item')
+          links = [i.findtext('link') for i in items]
+          assert len(links) == len(set(links)), 'duplicate feed entries'
+          for i in items:
+              assert i.find('enclosure').get('url').startswith('https://theeveningreel.com/'), 'bad image url'
+          print('Pinterest feed entries:', len(items))
+          PY
+          if grep -rl "$(printf '\xe2\x80\x94')" _site --include=*.html --include=*.xml; then echo "Em dash found"; exit 1; fi
+          echo "All checks passed"

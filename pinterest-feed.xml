@@ -1,0 +1,48 @@
+---
+layout: null
+permalink: /pinterest-feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  Pinterest RSS 2.0 feed. One entry per published title that has a vertical
+  pin image or a horizontal thumbnail. Links and IDs always use the final domain,
+  so ordinary edits never create duplicate pins.
+{%- endcomment -%}
+{%- assign items = site.movies | concat: site.vintage_tv | sort: "date" | reverse -%}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ site.url }}/</link>
+    <description>{{ site.tagline | xml_escape }} {{ site.description | strip | xml_escape }}</description>
+    <language>en-us</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ site.url }}/pinterest-feed.xml" rel="self" type="application/rss+xml"/>
+    {%- for m in items %}
+      {%- comment -%} Image priority: dedicated vertical pin, then the horizontal thumbnail. {%- endcomment -%}
+      {%- assign img = nil -%}{%- assign w = 1280 -%}{%- assign h = 720 -%}
+      {%- if m.pin_image and m.pin_image != "" -%}
+        {%- assign f = site.static_files | where: "path", m.pin_image | first -%}
+        {%- if f %}{% assign img = m.pin_image %}{% assign w = 1000 %}{% assign h = 1500 %}{% endif -%}
+      {%- endif -%}
+      {%- unless img -%}
+        {%- if m.thumbnail and m.thumbnail != "" -%}
+          {%- assign f = site.static_files | where: "path", m.thumbnail | first -%}
+          {%- if f %}{% assign img = m.thumbnail %}{% endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- unless img %}{% continue %}{% endunless %}
+    <item>
+      <title>{{ m.title | xml_escape }} ({{ m.year }})</title>
+      <link>{{ site.url }}{{ m.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ m.url }}</guid>
+      <pubDate>{{ m.date | date_to_rfc822 }}</pubDate>
+      <description>{{ m.pinterest_description | default: m.tagline | strip | xml_escape }}</description>
+      {%- for g in m.genres %}
+      <category>{{ g | xml_escape }}</category>
+      {%- endfor %}
+      <enclosure url="{{ site.url }}{{ img }}" type="image/jpeg" length="0"/>
+      <media:content url="{{ site.url }}{{ img }}" medium="image" type="image/jpeg" width="{{ w }}" height="{{ h }}"/>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

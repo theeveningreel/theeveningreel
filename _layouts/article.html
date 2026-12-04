@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="band article">
+  <div class="wrap narrow">
+    <p class="eyebrow"><a href="{{ '/film-history/' | relative_url }}">Film History</a></p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {{ content }}
+  </div>
+</article>
