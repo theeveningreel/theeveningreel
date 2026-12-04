@@ -7,7 +7,7 @@ layout: default
 {%- assign feat = m.featured_image | default: m.thumbnail -%}
 <section class="film-top" aria-labelledby="film-h">
   <div class="film-head">
-    <p class="eyebrow">{% if m.section == "vintage-tv" %}Vintage TV{% else %}Full Movie{% endif %}</p>
+    <p class="eyebrow">{% if m.section == "vintage-tv" %}Vintage TV{% elsif m.genres contains "Documentaries" %}Documentary{% else %}Full Movie{% endif %}</p>
     <h1 id="film-h">{{ m.title }} <span class="yr">({{ m.year }})</span></h1>
     <p class="lede">{{ m.tagline }}</p>
     <ul class="facts-row">
@@ -120,6 +120,29 @@ layout: default
     {%- endif %}
   </div>
 </section>
+
+{%- comment -%} Film History articles that list this film in related_movies. {%- endcomment -%}
+{%- assign mslug = m.url | split: "/" | last -%}
+{%- assign stories = "" | split: "" -%}
+{%- assign allposts = site.film_history | sort: "date" | reverse -%}
+{%- for p in allposts -%}{%- if p.related_movies contains mslug -%}{%- assign stories = stories | push: p -%}{%- endif -%}{%- endfor -%}
+{%- if stories.size > 0 %}
+<section class="band mag-related" aria-labelledby="stories-h">
+  <div class="wrap">
+    <h2 id="stories-h" class="row-h">From Film History</h2>
+    <div class="articles">
+      {%- for p in stories %}
+      <a class="article-card" href="{{ p.url | relative_url }}">
+        {%- if p.category %}<p class="mag-kicker">{{ p.category }}</p>{% endif %}
+        <h3>{{ p.title }}</h3>
+        {%- if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <span class="see-all">Read the story</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 {%- comment -%} Related titles: those sharing a genre, then the newest others. {%- endcomment -%}
 {%- assign pool = site.movies | concat: site.vintage_tv | sort: "date" | reverse -%}

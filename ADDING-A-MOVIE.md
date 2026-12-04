@@ -18,5 +18,6 @@ A film without `pin.jpg` still appears on the site but stays out of the Pinteres
 - **Hide a film:** set `published: false`.
 - **Add a genre:** add it to `_data/genres.yml`, then list it in a film's `genres`. A genre only appears once a film uses it.
 - **Vintage TV:** add files to `_vintage_tv/` using the same template.
-- **Film History:** add articles to `_film_history/` with a `title`, `description` and `date`.
+- **Documentaries:** add a regular movie file to `_movies/` with `"Documentaries"` in its `genres`. It appears on the Documentaries page, in the library, search, the homepage genre row and the Pinterest feed.
+- **Film History:** copy `_templates/article-template.md` into `_film_history/`. List the films it discusses under `related_movies` by their file names. Those films appear at the end of the article, and the article appears on each film's page under "From Film History".
 - **Footer links:** fill in `dailymotion_url` and `pinterest_url` in `_config.yml`.

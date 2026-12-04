@@ -25,7 +25,7 @@ jobs:
           count=$(ls -d _site/movies/*/ | wc -l)
           echo "Movie pages built: $count"
           test "$count" -ge 17
-          for p in index.html library/index.html vintage-tv/index.html film-history/index.html contact/index.html 404.html robots.txt; do
+          for p in index.html library/index.html documentaries/index.html vintage-tv/index.html film-history/index.html contact/index.html 404.html robots.txt; do
             test -f "_site/$p" || { echo "Missing $p"; exit 1; }
           done
           python3 - <<'PY'
