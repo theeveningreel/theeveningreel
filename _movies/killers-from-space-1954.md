@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "id8ujIMJiM4"
 youtube_upload_date: 2026-10-09
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/killers-from-space-1954/thumbnail.jpg"

@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "LEk29LXa4t0"
 youtube_upload_date: 2026-09-23
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/my-favorite-brunette-1947/thumbnail.jpg"

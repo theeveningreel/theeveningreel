@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "ZmRKPnggCmw"
 youtube_upload_date: 2026-10-13
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/nosferatu-1922/thumbnail.jpg"

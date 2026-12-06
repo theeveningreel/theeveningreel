@@ -3,7 +3,7 @@
 Classic Films. Deeper Stories. Source for theeveningreel.com.
 
 - Built with Jekyll for free GitHub Pages hosting. Also builds on Netlify with the same Gemfile (build command `jekyll build`, publish folder `_site`).
-- Videos are embedded from YouTube and Dailymotion. No video files are stored here.
+- Videos are embedded from YouTube. No video files are stored here.
 - See `ADDING-A-MOVIE.md` for adding films.
 
 ## Feeds and SEO

@@ -49,7 +49,7 @@ jobs:
               assert re.search(r'data-src="youtube" data-id="[\w-]{11}"', h), 'no YouTube id: ' + slug
               assert 'data-qr="https://theeveningreel.com/movies/%s/"' % slug in h, 'bad QR: ' + slug
               assert 'src="/assets/images/movies/%s/thumbnail.jpg"' % slug in h, 'no thumbnail: ' + slug
-              assert 'Dailymotion <em>Coming soon</em>' in h, 'Dailymotion state: ' + slug
+              assert 'dailymotion' not in h.lower(), 'Dailymotion still on: ' + slug
               assert os.path.exists('_site/assets/images/movies/%s/thumbnail.jpg' % slug)
           assert 'tally.so/embed/KplNMD' in open('_site/contact/index.html').read(), 'contact form missing'
           print('Artwork, players, QR codes and contact form verified on every page')

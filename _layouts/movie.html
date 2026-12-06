@@ -32,11 +32,6 @@ layout: default
       {%- if m.youtube_id != "" %}
       <button class="vbtn" type="button" aria-pressed="true" data-src="youtube" data-id="{{ m.youtube_id }}">YouTube</button>
       {%- endif %}
-      {%- if m.dailymotion_id and m.dailymotion_id != "" %}
-      <button class="vbtn" type="button" aria-pressed="false" data-src="dailymotion" data-id="{{ m.dailymotion_id }}">Dailymotion</button>
-      {%- else %}
-      <span class="vbtn vbtn-soon" aria-disabled="true">Dailymotion <em>Coming soon</em></span>
-      {%- endif %}
       <button class="vbtn vbtn-tv" type="button" aria-expanded="false" aria-controls="tv-panel" data-tv-toggle>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         Watch on TV
@@ -45,7 +40,6 @@ layout: default
 
     <p class="watch-note">Use the full-screen button in the player's lower right corner for the best view.{% if m.presentation_note != "" %} {{ m.presentation_note }}{% endif %}
       {%- if m.youtube_id != "" %} <a href="https://www.youtube.com/watch?v={{ m.youtube_id }}" target="_blank" rel="noopener">Open on YouTube</a>{% endif %}
-      {%- if m.dailymotion_id and m.dailymotion_id != "" %} <a href="https://www.dailymotion.com/video/{{ m.dailymotion_id }}" target="_blank" rel="noopener">Open on Dailymotion</a>{% endif %}
     </p>
 
     <div class="tv-panel" id="tv-panel" role="region" aria-labelledby="tv-h" hidden>
@@ -86,7 +80,7 @@ layout: default
       </details>
       <details>
         <summary>Chromecast and Google TV</summary>
-        <p>On an Android phone, tablet or the Chrome browser on a computer, start the film in the player above and tap the Cast icon if it appears. If it does not, open the film in the YouTube app and cast from there. On a computer, Chrome's menu also offers <em>Cast</em>, which can send the whole tab to your TV, including the Dailymotion player.</p>
+        <p>On an Android phone, tablet or the Chrome browser on a computer, start the film in the player above and tap the Cast icon if it appears. If it does not, open the film in the YouTube app and cast from there. On a computer, Chrome's menu also offers <em>Cast</em>, which can send the whole browser tab to your TV.</p>
       </details>
       <details>
         <summary>Apple AirPlay</summary>

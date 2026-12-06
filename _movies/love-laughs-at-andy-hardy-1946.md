@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "C-s8fEXt1KA"
 youtube_upload_date: 2026-09-25
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/love-laughs-at-andy-hardy-1946/thumbnail.jpg"

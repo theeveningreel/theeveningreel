@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "A2opthOZ-3o"
 youtube_upload_date: 2026-12-02
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/the-hitch-hiker-1953/thumbnail.jpg"

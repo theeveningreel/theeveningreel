@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "qik0xxRMUSg"
 youtube_upload_date: 2026-09-25
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/the-amazing-adventure-1936/thumbnail.jpg"

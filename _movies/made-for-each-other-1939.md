@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "Pa-WmCyI3Kg"
 youtube_upload_date: 2026-09-24
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/made-for-each-other-1939/thumbnail.jpg"

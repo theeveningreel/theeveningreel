@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "sgdK-mT0_5I"
 youtube_upload_date: 2026-10-08
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/white-zombie-1932/thumbnail.jpg"

@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "6OoFevJri1Y"
 youtube_upload_date: 2026-09-22
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/beyond-tomorrow-1940/thumbnail.jpg"

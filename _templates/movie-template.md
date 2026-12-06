@@ -19,7 +19,6 @@ published: true                # false hides the film everywhere, including the 
 # ---- Video ----
 youtube_id: "XXXXXXXXXXX"      # the part after youtu.be/
 youtube_upload_date: 2027-01-15
-dailymotion_id: ""             # paste the Dailymotion ID when uploaded; the button switches on by itself
 
 # ---- Artwork (put the files in assets/images/movies/<file-name>/) ----
 thumbnail: "/assets/images/movies/title-of-film-1947/thumbnail.jpg"      # 1280 x 720, also used as the featured artwork

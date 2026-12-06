@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "UWi_uba0ZAk"
 youtube_upload_date: 2026-10-09
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/the-corpse-vanishes-1942/thumbnail.jpg"

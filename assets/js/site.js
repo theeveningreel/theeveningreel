@@ -14,10 +14,9 @@
     });
   }
 
-  /* ---- Video player: one active player, YouTube or Dailymotion ---- */
+  /* ---- Video player (YouTube) ---- */
   function embedUrl(src, id) {
     id = encodeURIComponent(id);
-    if (src === "dailymotion") return "https://www.dailymotion.com/embed/video/" + id + "?autoplay=1";
     return "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
   }
   function setupPlayer() {
@@ -30,7 +29,7 @@
     if (!tabs.length) { if (start) start.disabled = true; if (label) label.textContent = "soon"; return; }
 
     function active() { return tabs.filter(function (t) { return t.getAttribute("aria-pressed") === "true"; })[0] || tabs[0]; }
-    function names(t) { return t.getAttribute("data-src") === "dailymotion" ? "on Dailymotion" : "on YouTube"; }
+    function names(t) { return "on YouTube"; }
     function load() {
       var t = active();
       var f = document.createElement("iframe");

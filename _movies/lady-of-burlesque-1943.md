@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "vMYsJLNhfx8"
 youtube_upload_date: 2026-09-25
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/lady-of-burlesque-1943/thumbnail.jpg"

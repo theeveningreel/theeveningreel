@@ -15,7 +15,6 @@ published: true
 # ---- Video ----
 youtube_id: "XfXm65IpYAo"
 youtube_upload_date: 2026-09-27
-dailymotion_id: ""
 
 # ---- Artwork (drop the files at these paths; placeholders show until then) ----
 thumbnail: "/assets/images/movies/angel-and-the-badman-1947/thumbnail.jpg"
