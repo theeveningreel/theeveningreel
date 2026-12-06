@@ -43,6 +43,27 @@ nav: home
   </div>
 </section>
 
+{%- assign home_shorts = site.shorts | sort: "date" | reverse -%}
+{%- if home_shorts.size > 0 %}
+<section class="band dyk-home" aria-labelledby="dyk-h">
+  <div class="wrap">
+    <div class="row-head">
+      <div>
+        <h2 id="dyk-h" class="row-h">Did You Know?</h2>
+        <p class="row-sub">The stories behind the films, in under a minute.</p>
+      </div>
+      <a class="see-all" href="{{ '/did-you-know/' | relative_url }}">See them all</a>
+    </div>
+    <div class="short-grid-cards short-grid-compact">
+      {%- for s in home_shorts limit: site.home_shorts_count %}
+      {% include short-card.html short=s %}
+      {%- endfor %}
+    </div>
+    <p class="dyk-more"><a class="btn btn-line" href="{{ '/did-you-know/' | relative_url }}">Explore All Did You Know? Stories</a></p>
+  </div>
+</section>
+{%- endif %}
+
 <section class="band explore" aria-labelledby="explore-h">
   <div class="wrap">
     <h2 id="explore-h" class="section-h">Explore the Collection</h2>

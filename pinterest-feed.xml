@@ -5,10 +5,11 @@ permalink: /pinterest-feed.xml
 <?xml version="1.0" encoding="UTF-8"?>
 {%- comment -%}
   Pinterest RSS 2.0 feed. One entry per published title that has a vertical
-  pin image or a horizontal thumbnail. Links and IDs always use the final domain,
+  pin image or a horizontal thumbnail, plus one per Did You Know? Short (with
+  its vertical thumbnail). Links and IDs always use the final domain,
   so ordinary edits never create duplicate pins.
 {%- endcomment -%}
-{%- assign items = site.movies | concat: site.vintage_tv | sort: "date" | reverse -%}
+{%- assign items = site.movies | concat: site.vintage_tv | concat: site.shorts | sort: "date" | reverse -%}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>{{ site.title | xml_escape }}</title>
@@ -18,6 +19,26 @@ permalink: /pinterest-feed.xml
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <atom:link href="{{ site.url }}/pinterest-feed.xml" rel="self" type="application/rss+xml"/>
     {%- for m in items %}
+      {%- if m.collection == "shorts" %}
+        {%- assign f = site.static_files | where: "path", m.thumbnail | first -%}
+        {%- unless f %}{% continue %}{% endunless -%}
+        {%- capture murl -%}/movies/{{ m.movie }}/{%- endcapture -%}
+        {%- assign film = site.movies | concat: site.vintage_tv | where: "url", murl | first %}
+    <item>
+      <title>Did You Know? {% if film %}{{ film.title | xml_escape }} ({{ film.year }}) - {% endif %}{{ m.title | xml_escape }}</title>
+      <link>{{ site.url }}{{ m.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ m.url }}</guid>
+      <pubDate>{{ m.date | date_to_rfc822 }}</pubDate>
+      <description>{{ m.description | strip | xml_escape }}</description>
+      <category>Did You Know?</category>
+      {%- for g in film.genres %}
+      <category>{{ g | xml_escape }}</category>
+      {%- endfor %}
+      <enclosure url="{{ site.url }}{{ m.thumbnail }}" type="image/jpeg" length="0"/>
+      <media:content url="{{ site.url }}{{ m.thumbnail }}" medium="image" type="image/jpeg" width="1080" height="1920"/>
+    </item>
+        {%- continue -%}
+      {%- endif %}
       {%- comment -%} Image priority: dedicated vertical pin, then the horizontal thumbnail. {%- endcomment -%}
       {%- assign img = nil -%}{%- assign w = 1280 -%}{%- assign h = 720 -%}
       {%- if m.pin_image and m.pin_image != "" -%}

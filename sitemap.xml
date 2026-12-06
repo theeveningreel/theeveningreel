@@ -9,8 +9,9 @@ permalink: /sitemap.xml
   <url><loc>{{ site.url }}/documentaries/</loc></url>
   <url><loc>{{ site.url }}/vintage-tv/</loc></url>
   <url><loc>{{ site.url }}/film-history/</loc></url>
+  <url><loc>{{ site.url }}/did-you-know/</loc></url>
   <url><loc>{{ site.url }}/contact/</loc></url>
-  {%- assign items = site.movies | concat: site.vintage_tv | concat: site.film_history -%}
+  {%- assign items = site.movies | concat: site.vintage_tv | concat: site.film_history | concat: site.shorts -%}
   {%- for m in items %}
   <url><loc>{{ site.url }}{{ m.url }}</loc><lastmod>{{ m.last_modified | default: m.date | date: "%Y-%m-%d" }}</lastmod></url>
   {%- endfor %}

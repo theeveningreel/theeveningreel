@@ -138,6 +138,27 @@ layout: default
   </div>
 </section>
 
+{%- comment -%} Did You Know? Shorts about this film (files in _shorts whose movie matches). {%- endcomment -%}
+{%- assign film_slug = m.url | split: "/" | last -%}
+{%- assign film_shorts = site.shorts | where: "movie", film_slug | sort: "date" | reverse -%}
+{%- if film_shorts.size > 0 %}
+<section class="band dyk-film" aria-labelledby="dyk-film-h">
+  <div class="wrap">
+    <h2 id="dyk-film-h" class="row-h">Did You Know?</h2>
+    {%- for s in film_shorts %}
+    <div class="dyk-film-item">
+      {% include short-player.html short=s %}
+      <div class="dyk-film-text">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.description }}</p>
+        <a class="see-all" href="{{ s.url | relative_url }}">More about this story</a>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
 {%- comment -%} Film History articles that list this film in related_movies. {%- endcomment -%}
 {%- assign mslug = m.url | split: "/" | last -%}
 {%- assign stories = "" | split: "" -%}

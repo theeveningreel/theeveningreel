@@ -1,0 +1,27 @@
+---
+layout: default
+title: Did You Know?
+permalink: /did-you-know/
+nav: did-you-know
+description: Every classic film has a story. Some are stranger than fiction. Discover the fascinating history behind classic, forgotten and unusual cinema.
+---
+{%- comment -%} All Did You Know? Shorts, newest first. Each file lives in _shorts. {%- endcomment -%}
+{%- assign shorts = site.shorts | sort: "date" | reverse -%}
+<section class="band lib-head dyk-head">
+  <div class="wrap">
+    <h1>Did You Know?</h1>
+    <p class="lede">Every classic film has a story. Some are stranger than fiction. Discover the fascinating history behind classic, forgotten and unusual cinema.</p>
+  </div>
+</section>
+<section class="band lib-body">
+  <div class="wrap">
+    <div class="short-grid-cards">
+      {%- for s in shorts %}
+      {% include short-card.html short=s %}
+      {%- endfor %}
+    </div>
+    <p class="dyk-sub"><a class="btn btn-line" href="{{ site.youtube_subscribe_url }}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9.2v5.6l4.8-2.8Z" fill="#0a0907"/></svg>
+      Subscribe for New Stories</a></p>
+  </div>
+</section>

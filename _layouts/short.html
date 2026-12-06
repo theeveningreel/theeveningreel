@@ -1,0 +1,64 @@
+---
+layout: default
+---
+{%- comment -%} A Did You Know? Short. Fields come from the file in _shorts. {%- endcomment -%}
+{%- assign s = page -%}
+{%- capture murl -%}/movies/{{ s.movie }}/{%- endcapture -%}
+{%- assign film = site.movies | concat: site.vintage_tv | where: "url", murl | first -%}
+<section class="film-top short-top" aria-labelledby="short-h">
+  <div class="short-grid">
+    {% include short-player.html short=s %}
+    <div class="short-text">
+      <p class="eyebrow"><a href="{{ '/did-you-know/' | relative_url }}">Did You Know?</a></p>
+      <h1 id="short-h">{{ s.title }}</h1>
+      {%- if film %}<p class="short-film">{{ film.title }} <span class="yr">({{ film.year }})</span></p>{% endif %}
+      <p class="short-desc">{{ s.description }}</p>
+      <div class="short-btns">
+        {%- if film %}
+        <a class="btn btn-gold" href="{{ film.url | relative_url }}#watch">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/></svg>
+          Watch the Full Movie Free
+        </a>
+        {%- endif %}
+        <a class="btn btn-line" href="{{ site.youtube_subscribe_url }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9.2v5.6l4.8-2.8Z" fill="#0a0907"/></svg>
+          Subscribe on YouTube
+        </a>
+      </div>
+      <p class="watch-note"><a href="https://www.youtube.com/shorts/{{ s.youtube_id }}" target="_blank" rel="noopener">Open this Short on YouTube</a></p>
+    </div>
+  </div>
+</section>
+
+{%- assign others = site.shorts | sort: "date" | reverse -%}
+{%- if others.size > 1 %}
+<section class="band" aria-labelledby="more-dyk-h">
+  <div class="wrap">
+    <div class="row-head">
+      <h2 id="more-dyk-h" class="row-h">More Did You Know?</h2>
+      <a class="see-all" href="{{ '/did-you-know/' | relative_url }}">See them all</a>
+    </div>
+    <div class="short-grid-cards short-grid-compact">
+      {%- assign shown = 0 -%}
+      {%- for o in others -%}
+        {%- if o.url == s.url or shown >= 3 %}{% continue %}{% endif -%}
+        {%- assign shown = shown | plus: 1 %}
+      {% include short-card.html short=o %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ s.title | jsonify }},
+  "description": {{ s.description | strip | jsonify }},
+  "thumbnailUrl": "{{ site.url }}{{ s.thumbnail }}",
+  "uploadDate": "{{ s.date | date: '%Y-%m-%d' }}",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ s.youtube_id }}",
+  "contentUrl": "https://www.youtube.com/shorts/{{ s.youtube_id }}"
+}
+</script>

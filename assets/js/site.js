@@ -53,6 +53,22 @@
     });
   }
 
+  /* ---- Did You Know? Shorts: load the vertical player only when tapped ---- */
+  function setupShorts() {
+    document.querySelectorAll("[data-short-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.getAttribute("data-short-id")) + "?autoplay=1&rel=0&playsinline=1";
+        f.title = btn.getAttribute("data-short-title") + " (YouTube Short)";
+        f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen; web-share");
+        f.setAttribute("allowfullscreen", "");
+        f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        btn.parentNode.appendChild(f);
+        btn.hidden = true;
+      });
+    });
+  }
+
   /* ---- Watch on TV: reveal the instructions and QR code ---- */
   function setupTV() {
     var btn = document.querySelector("[data-tv-toggle]");
@@ -141,6 +157,6 @@
     });
   }
 
-  function init() { drawQRs(); setupPlayer(); setupTV(); setupShare(); setupLibrary(); setupHeaderSearch(); }
+  function init() { drawQRs(); setupPlayer(); setupShorts(); setupTV(); setupShare(); setupLibrary(); setupHeaderSearch(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

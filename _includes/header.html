@@ -11,6 +11,7 @@
       <a href="{{ '/documentaries/' | relative_url }}"{% if sec == 'documentaries' %} aria-current="page"{% endif %}>Documentaries</a>
       <a href="{{ '/vintage-tv/' | relative_url }}"{% if sec == 'vintage-tv' %} aria-current="page"{% endif %}>Vintage TV</a>
       <a href="{{ '/film-history/' | relative_url }}"{% if sec == 'film-history' or page.layout == 'article' %} aria-current="page"{% endif %}>Film History</a>
+      <a href="{{ '/did-you-know/' | relative_url }}"{% if sec == 'did-you-know' %} aria-current="page"{% endif %}>Did You Know?</a>
     </nav>
     <form class="hd-search" action="{{ '/library/' | relative_url }}" method="get" role="search" data-site-search>
       <label class="sr" for="hd-q">Search movies</label>

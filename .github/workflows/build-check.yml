@@ -25,7 +25,7 @@ jobs:
           count=$(ls -d _site/movies/*/ | wc -l)
           echo "Movie pages built: $count"
           test "$count" -ge 17
-          for p in index.html library/index.html documentaries/index.html vintage-tv/index.html film-history/index.html contact/index.html 404.html robots.txt; do
+          for p in index.html library/index.html documentaries/index.html vintage-tv/index.html film-history/index.html contact/index.html did-you-know/index.html 404.html robots.txt; do
             test -f "_site/$p" || { echo "Missing $p"; exit 1; }
           done
           python3 - <<'PY'
@@ -38,6 +38,11 @@ jobs:
           for i in items:
               assert i.find('enclosure').get('url').startswith('https://theeveningreel.com/'), 'bad image url'
           print('Pinterest feed entries:', len(items))
+          guids = [i.findtext('guid') for i in items]
+          assert len(guids) == len(set(guids)), 'duplicate feed IDs'
+          shorts = [g for g in guids if '/did-you-know/' in g]
+          print('Did You Know? entries:', len(shorts))
+          assert len(items) - len(shorts) >= 18, 'movie entries missing from the feed'
 
           import glob, re, os
           home = open('_site/index.html').read()
@@ -51,6 +56,12 @@ jobs:
               assert 'src="/assets/images/movies/%s/thumbnail.jpg"' % slug in h, 'no thumbnail: ' + slug
               assert 'dailymotion' not in h.lower(), 'Dailymotion still on: ' + slug
               assert os.path.exists('_site/assets/images/movies/%s/thumbnail.jpg' % slug)
+          for f in sorted(glob.glob('_site/did-you-know/*/index.html')):
+              h = open(f).read(); slug = f.split('/')[-2]
+              assert re.search(r'data-short-id="[\w-]{11}"', h), 'no Short id: ' + slug
+              assert 'Watch the Full Movie Free' in h, 'no full movie button: ' + slug
+              assert 'sub_confirmation=1' in h, 'no Subscribe button: ' + slug
+              assert 'autoplay=1' not in h, 'autoplay in page: ' + slug
           assert 'tally.so/embed/KplNMD' in open('_site/contact/index.html').read(), 'contact form missing'
           print('Artwork, players, QR codes and contact form verified on every page')
           PY

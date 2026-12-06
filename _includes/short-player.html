@@ -1,0 +1,13 @@
+{%- comment -%}
+  Vertical YouTube Short player. Shows the thumbnail first and loads the
+  video only when the visitor taps play, so nothing plays on its own.
+  Use: include short-player.html short=s
+{%- endcomment -%}
+{%- assign s = include.short -%}
+<div class="short-screen" data-short-screen>
+  <button class="short-start" type="button" data-short-id="{{ s.youtube_id }}" data-short-title="{{ s.title | escape }}">
+    {% include art.html src=s.thumbnail kind="vertical" item=s alt=s.image_alt %}
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="rgba(10,9,7,.72)" stroke="currentColor" stroke-width="2"/><path d="M26 20 46 32 26 44Z" fill="currentColor"/></svg></span>
+    <span class="sr">Play the Short: {{ s.title }}</span>
+  </button>
+</div>
