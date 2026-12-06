@@ -11,6 +11,7 @@
     <nav class="ft-links" aria-label="Follow">
       <h2>Watch and follow</h2>
       {%- if site.youtube_url != "" %}<a href="{{ site.youtube_url }}" rel="noopener" target="_blank">YouTube channel</a>{% endif %}
+      {%- if site.youtube_subscribe_url != "" %}<a href="{{ site.youtube_subscribe_url }}" rel="noopener" target="_blank">Subscribe on YouTube</a>{% endif %}
       {%- if site.pinterest_url != "" %}<a href="{{ site.pinterest_url }}" rel="noopener" target="_blank">Pinterest</a>{% endif %}
       <a href="{{ '/library/' | relative_url }}">Movie Library</a>
       <a href="{{ '/contact/' | relative_url }}">Contact Us</a>

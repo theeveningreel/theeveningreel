@@ -20,6 +20,8 @@ lang: en-US
 
 # Links shown in the footer. Leave a link blank to hide it.
 youtube_url: "https://www.youtube.com/@theeveningreel"
+# Every Subscribe button and link on the site uses this address.
+youtube_subscribe_url: "https://www.youtube.com/@theeveningreel?sub_confirmation=1"
 youtube_search_name: "The Evening Reel"
 pinterest_url: "https://www.pinterest.com/thebeautifulnerd/"
 
