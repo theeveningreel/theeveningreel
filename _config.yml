@@ -26,7 +26,7 @@ pinterest_url: "https://www.pinterest.com/thebeautifulnerd/"
 
 # Homepage Now Showing feature: the file name of any movie in _movies,
 # without ".md". Change this one line to feature a different film.
-now_showing: "the-hitch-hiker-1953"
+now_showing: "meet-john-doe-1941"
 
 # How many titles the homepage Recently Added row shows.
 recently_added_count: 8

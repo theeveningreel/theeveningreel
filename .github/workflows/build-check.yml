@@ -41,7 +41,7 @@ jobs:
 
           import glob, re, os
           home = open('_site/index.html').read()
-          assert 'id="now-h">The Hitch-Hiker' in home, 'Now Showing is not The Hitch-Hiker'
+          assert 'id="now-h">Meet John Doe' in home, 'Now Showing is not Meet John Doe'
           bad = [f for f in glob.glob('_site/**/*.html', recursive=True) if 'Placeholder art' in open(f).read()]
           assert not bad, 'placeholder artwork on: %s' % bad
           for f in sorted(glob.glob('_site/movies/*/index.html')):
