@@ -1,11 +1,11 @@
 {%- comment -%} One Did You Know? Short as a vertical card. Use: include short-card.html short=s {%- endcomment -%}
-{%- assign s = include.short -%}
-{%- capture _murl -%}/movies/{{ s.movie }}/{%- endcapture -%}
+{%- assign sc = include.short -%}
+{%- capture _murl -%}/movies/{{ sc.movie }}/{%- endcapture -%}
 {%- assign _film = site.movies | where: "url", _murl | first -%}
-<a class="card short-card" href="{{ s.url | relative_url }}">
-  <div class="card-art">{% include art.html src=s.thumbnail kind="vertical" item=s alt=s.image_alt %}</div>
+<a class="card short-card" href="{{ sc.url | relative_url }}">
+  <div class="card-art">{% include art.html src=sc.thumbnail kind="vertical" item=sc alt=sc.image_alt %}</div>
   <div class="card-body">
-    <h3 class="card-title">{{ s.title }}</h3>
+    <h3 class="card-title">{{ sc.title }}</h3>
     {%- if _film %}<p class="card-meta">{{ _film.title }} ({{ _film.year }})</p>{% endif %}
   </div>
 </a>

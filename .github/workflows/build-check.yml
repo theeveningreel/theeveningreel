@@ -44,7 +44,7 @@ jobs:
           print('Did You Know? entries:', len(shorts))
           assert len(items) - len(shorts) >= 18, 'movie entries missing from the feed'
 
-          import glob, re, os
+          import glob, re, os, json, html
           home = open('_site/index.html').read()
           assert 'id="now-h">Meet John Doe' in home, 'Now Showing is not Meet John Doe'
           bad = [f for f in glob.glob('_site/**/*.html', recursive=True) if 'Placeholder art' in open(f).read()]
@@ -62,6 +62,15 @@ jobs:
               assert 'Watch the Full Movie Free' in h, 'no full movie button: ' + slug
               assert 'sub_confirmation=1' in h, 'no Subscribe button: ' + slug
               assert 'autoplay=1' not in h, 'autoplay in page: ' + slug
+              ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
+              vid = re.search(r'data-short-id="([\w-]{11})"', h).group(1)
+              h1 = re.search(r'<h1 id="short-h">(.*?)</h1>', h, re.S).group(1).strip()
+              assert ld['embedUrl'].endswith('/' + vid), 'video data has the wrong video ID: ' + slug
+              assert html.unescape(ld['name']) == html.unescape(h1), 'video data has the wrong title: ' + slug
+              cover = re.search(r'class="short-start".*?<img[^>]*src="([^"]+)"', h, re.S).group(1)
+              assert ld['thumbnailUrl'].endswith(cover), 'video data has the wrong thumbnail: ' + slug
+              assert html.unescape(ld['description']) in html.unescape(h.split('<script type="application/ld+json">')[0]), 'video data has the wrong description: ' + slug
+              print(slug, '->', vid, '|', ld['name'])
           assert 'tally.so/embed/KplNMD' in open('_site/contact/index.html').read(), 'contact form missing'
           print('Artwork, players, QR codes and contact form verified on every page')
           PY

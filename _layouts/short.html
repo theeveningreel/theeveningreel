@@ -54,11 +54,11 @@ layout: default
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": {{ s.title | jsonify }},
-  "description": {{ s.description | strip | jsonify }},
-  "thumbnailUrl": "{{ site.url }}{{ s.thumbnail }}",
-  "uploadDate": "{{ s.date | date: '%Y-%m-%d' }}",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ s.youtube_id }}",
-  "contentUrl": "https://www.youtube.com/shorts/{{ s.youtube_id }}"
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | strip | jsonify }},
+  "thumbnailUrl": "{{ site.url }}{{ page.thumbnail }}",
+  "uploadDate": "{{ page.date | date: '%Y-%m-%d' }}",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}",
+  "contentUrl": "https://www.youtube.com/shorts/{{ page.youtube_id }}"
 }
 </script>
