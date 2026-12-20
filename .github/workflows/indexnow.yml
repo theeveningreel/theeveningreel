@@ -1,0 +1,49 @@
+# Tells IndexNow search engines (Bing, Yandex, Seznam, Naver and others)
+# about pages that were added, changed or removed, after GitHub Pages
+# publishes them. Only pages touched by the push are sent.
+# Free: GitHub Actions minutes are free for public repositories.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Optional: full URLs to send, separated by spaces"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (list URLs, send nothing)"
+        type: boolean
+        default: false
+
+# Read-only access: the repo, plus Actions run status to see when Pages
+# has finished publishing.
+permissions:
+  contents: read
+  actions: read
+
+# No concurrency group on purpose. Each push gets its own run that compares
+# only that push's commits, so back-to-back pushes never cancel or merge
+# each other and no changes are dropped.
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the previous commit for comparison
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: git fetch --no-tags --depth=1 origin ${{ github.event.before }}
+
+      - name: Send changed URLs to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          MANUAL_URLS: ${{ inputs.urls }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/indexnow.py
